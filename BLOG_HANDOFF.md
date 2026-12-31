@@ -1,6 +1,6 @@
 # BLOG_HANDOFF.md: Hopprint blog, first build and launch
 
-**Status:** Part 3 done: builds and passes every local test. Not yet pushed. Any session can begin cold from this document.
+**Status:** Live at `https://blog.hopprint.app` but not launched (`launched: false`). Parts 3 and 4 are done, except that a save from Pages CMS has not been confirmed (Part 4, step 8). Part 5 is next. Any session can begin cold from this document.
 **Date:** December 31, 2026
 **Goal:** A working blog at `https://blog.hopprint.app`, hosted on GitHub Pages and edited in Pages CMS.
 **Separate from the app:** This is its own repo. Do not change anything in `hopprint`.

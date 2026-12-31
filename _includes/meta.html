@@ -1,0 +1,2 @@
+{%- assign tp = site.topics | where: "slug", include.post.topic | first -%}
+<div class="meta">{% if tp %}<b>{{ tp.title | escape }}</b> · {% endif %}<time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%b %-d, %Y" }}</time></div>

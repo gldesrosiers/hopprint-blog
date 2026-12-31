@@ -1,0 +1,69 @@
+/* Hopprint blog. Colors match the app's tokens in hopprint/index.html. */
+@font-face{font-family:'Big Shoulders';src:url('../fonts/big-shoulders.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Barlow;src:url('../fonts/barlow-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url('../fonts/barlow-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Barlow;src:url('../fonts/barlow-600-normal.woff2') format('woff2');font-weight:600 700;font-display:swap}
+@font-face{font-family:'Archivo Narrow';src:url('../fonts/archivo-narrow-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Archivo Narrow';src:url('../fonts/archivo-narrow-700.woff2') format('woff2');font-weight:700;font-display:swap}
+:root{
+  --charcoal:#242223; --charcoal2:#2e2b2c; --charcoal3:#3a3637;
+  --orange:#e97324; --creamsicle:#eda547; --yellow:#f6c23a;
+  --text:#f5f0e8; --text-muted:#b8b2ac; --line:rgba(255,255,255,.12);
+  --font-headline:'Big Shoulders',Impact,sans-serif;
+  --font-label:'Archivo Narrow','Arial Narrow',sans-serif;
+  --font-reading:Barlow,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:var(--charcoal);color:var(--text);font:17px/1.6 var(--font-reading);overflow-x:clip}
+h1,h2,h3{font-family:var(--font-headline);font-weight:900;line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit} img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.w{max-width:1120px;margin:auto;padding-inline:max(5vw,16px)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:absolute;left:-999px;z-index:9;background:var(--text);color:var(--charcoal);padding:12px}.skip:focus{left:8px;top:8px}
+.go{font:700 16px var(--font-label);background:var(--orange);color:var(--charcoal);text-decoration:none;padding:12px 18px;border-radius:9px}
+.meta{margin-bottom:8px;font:600 15px var(--font-label);color:var(--text-muted)}.meta b{color:var(--creamsicle)}
+
+/* Header */
+.top{border-bottom:1px solid var(--line);background:var(--charcoal);position:sticky;top:0;z-index:5}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:0 24px;padding-block:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;padding-block:6px}
+.logo img{height:44px;width:auto}.logo span{font:900 26px/1 var(--font-headline)}
+.menu{display:flex;gap:4px;margin-right:auto;overflow-x:auto;scrollbar-width:none}
+.menu a{flex:none;font:600 17px/1.3 var(--font-label);text-decoration:none;color:var(--text-muted);padding:11px 10px;border-bottom:3px solid transparent}
+.menu a:hover{color:var(--text)}.menu a[aria-current]{color:var(--text);border-color:var(--orange)}
+
+/* Home and topic pages */
+.lead{display:grid;grid-template-columns:1.15fr 1fr;text-decoration:none;background:var(--orange);color:var(--charcoal)}
+.lead .txt{padding:clamp(24px,5vw,64px);align-self:center;max-width:560px}
+.lead h2{font-size:clamp(38px,5.4vw,64px)}.lead p{font-size:18px;margin:16px 0}
+.lead .meta,.lead .meta b{color:var(--charcoal)}
+.lead .art{overflow:hidden;background:var(--charcoal3)}
+.lead img{width:100%;height:100%;min-height:260px;max-height:560px;object-fit:cover}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:36px 28px;padding-block:44px 64px}
+.list a{text-decoration:none}.list img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px;margin-bottom:16px}
+.list h2{font-size:30px}.list a:hover h2{color:var(--creamsicle)}.list p{margin:8px 0;color:var(--text-muted)}
+.empty{padding-block:72px}.empty h1,.empty h2{font-size:42px}
+
+/* Posts and About */
+.cover{background:var(--charcoal3)}.cover img{width:100%;max-width:680px;max-height:520px;object-fit:cover;margin:auto}
+.hop{background:var(--text);padding:clamp(28px,5vw,56px) 16px}.hop img{width:min(100%,420px);margin:auto}
+article{max-width:680px;margin:auto;padding:40px 16px 64px;font-size:18.5px;overflow-wrap:break-word}
+article h1{font-size:clamp(38px,6vw,56px);margin:10px 0 24px}
+article h2{font-size:30px;margin:36px 0 8px}article h3{font-size:24px;margin:28px 0 6px}
+article p,article ul,article ol{margin:0 0 18px}article img{border-radius:14px;margin-block:24px}
+article blockquote{margin:28px 0}article blockquote p{font:700 30px/1.15 var(--font-headline);color:var(--creamsicle);margin:0}
+article pre{overflow-x:auto;background:var(--charcoal2);padding:16px;border-radius:9px;font-size:15px}
+article table{display:block;overflow-x:auto;border-collapse:collapse;margin-bottom:18px}article th,article td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left}
+.end{border-top:1px solid var(--line);margin-top:40px;padding-top:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+
+footer{background:var(--charcoal2);padding-block:32px}
+footer .w{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between}
+footer nav{display:flex;gap:20px}footer nav a{padding-block:10px}
+
+@media(max-width:760px){
+  .top .w{flex-wrap:wrap;gap:0 8px;padding-block:10px 0}
+  .logo{gap:6px}.logo img{height:27px}.logo span{font-size:20px}.top .go{padding:10px 12px}
+  .menu{order:3;width:100%;margin:4px -10px 0}.menu a{padding-inline:7px;font-size:16px}
+  .lead{grid-template-columns:1fr}.lead img{max-height:300px}
+}

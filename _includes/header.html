@@ -1,0 +1,9 @@
+<header class="top"><div class="w">
+<a class="logo" href="{{ '/' | relative_url }}" aria-label="Hopprint blog, all posts"><img src="{{ '/assets/brand/hopprint-wordmark.svg' | relative_url }}" alt="" width="252" height="44"><span>Blog</span></a>
+<nav class="menu" aria-label="Blog menu">
+{% assign topics = site.topics | sort: "order" %}{% for t in topics %}
+<a href="{{ t.url | relative_url }}"{% if page.url == t.url %} aria-current="page"{% elsif page.topic == t.slug %} aria-current="true"{% endif %}>{{ t.title | escape }}</a>{% endfor %}
+<a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
+</nav>
+<a class="go" href="{{ site.app_url }}">Open the app</a>
+</div></header>

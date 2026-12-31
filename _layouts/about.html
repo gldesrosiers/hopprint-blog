@@ -1,0 +1,9 @@
+---
+layout: default
+---
+<div class="hop"><img src="{{ '/assets/brand/hopprint-hop.svg' | relative_url }}" alt="HOP logo with a hop cone made of fingerprint ridges"></div>
+<article>
+<h1>{{ page.heading | default: page.title | escape }}</h1>
+{{ content }}
+<div class="end"><strong>Ready to log a beer?</strong><a class="go" href="{{ site.app_url }}">Open the app</a></div>
+</article>

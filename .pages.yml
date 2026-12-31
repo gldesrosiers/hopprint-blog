@@ -1,0 +1,61 @@
+# Settings for the editor at app.pagescms.org
+media:
+  - name: images
+    label: Images
+    input: assets/images
+    output: /assets/images
+
+content:
+  - name: posts
+    label: Posts
+    type: collection
+    path: _posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    subfolders: false
+    view:
+      primary: title
+      fields: [title, topic, date, published]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true, description: "A future date keeps the post hidden until the next time the site builds on or after that day." }
+      - name: topic
+        label: Topic
+        type: reference
+        required: true
+        options:
+          collection: topics
+          value: '{basename}'
+          label: '{fields.title}'
+          search: fields.title
+      - { name: summary, label: Summary, type: text, required: true, description: "One sentence. Shown on the home page and when the post is shared." }
+      - { name: cover, label: Cover image, type: image, options: { media: images } }
+      - { name: cover_alt, label: Cover description, type: string, description: "What the picture shows, for people who can't see it." }
+      - { name: published, label: Published, type: boolean, default: true, description: "Turn off to save a draft without putting it on the blog." }
+      - { name: body, label: Post, type: rich-text, options: { media: images } }
+
+  - name: topics
+    label: Topics
+    type: collection
+    path: _topics
+    filename: '{primary}.md'
+    subfolders: false
+    view:
+      primary: title
+      fields: [title, order]
+    fields:
+      - { name: title, label: Name, type: string, required: true }
+      - { name: order, label: Position in menu, type: number, required: true }
+      - { name: summary, label: Description for search engines, type: text }
+
+  - name: about
+    label: About page
+    type: file
+    path: about.md
+    fields:
+      - { name: layout, type: string, hidden: true }
+      - { name: permalink, type: string, hidden: true }
+      - { name: title, label: Menu name, type: string, required: true }
+      - { name: heading, label: Heading, type: string, required: true }
+      - { name: summary, label: Description for search engines, type: text }
+      - { name: body, label: Text, type: rich-text, options: { media: images } }

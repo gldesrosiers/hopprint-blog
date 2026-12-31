@@ -1,0 +1,9 @@
+{% assign lead = include.posts | first %}{% if lead %}
+<a class="lead" href="{{ lead.url | relative_url }}">
+<div class="art">{% include cover.html post=lead %}</div>
+<div class="txt">{% include meta.html post=lead %}<h2>{{ lead.title | escape }}</h2><p>{{ lead.summary | escape }}</p></div>
+</a>
+{% if include.posts.size > 1 %}<div class="w list">{% for post in include.posts offset:1 %}
+<a href="{{ post.url | relative_url }}">{% include cover.html post=post lazy=true %}{% include meta.html post=post %}<h2>{{ post.title | escape }}</h2><p>{{ post.summary | escape }}</p></a>{% endfor %}
+</div>{% endif %}
+{% else %}<div class="w empty"><h2>Nothing here yet</h2><p>New posts are on the way.</p></div>{% endif %}

@@ -1,0 +1,3 @@
+{%- assign cover = include.post.cover -%}
+{%- if cover == nil or cover == "" -%}{%- assign cover = "/assets/images/covers/default.svg" -%}{%- endif -%}
+<img src="{{ cover | relative_url }}" alt="{{ include.post.cover_alt | escape }}"{% if include.lazy %} loading="lazy"{% endif %}>

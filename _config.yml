@@ -1,0 +1,37 @@
+title: Hopprint blog
+description: Beer, how-tos and notes from building Hopprint, a beer log you own.
+url: https://blog.hopprint.app
+baseurl: ""
+author: Greg
+lang: en-US
+timezone: America/New_York
+app_url: https://hopprint.app
+instagram_url: https://instagram.com/hopprintapp
+footer_line: No ads, no paywall. Your beer log is yours.
+
+# While false, search engines are asked to skip the site. Set to true at launch.
+launched: false
+
+# Used when a post is shared and its cover is missing or is an SVG.
+share_image: /assets/images/share-default.png
+
+# /posts/your-post-title/ (comes from the file name, so it survives date changes)
+permalink: /posts/:title/
+
+# Each file in _topics is one topic: its page, menu link and editor option.
+collections:
+  topics:
+    output: true
+    permalink: /:name/
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "", type: topics }
+    values: { layout: topic }
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+
+exclude: [README.md, CLAUDE.md, BLOG_HANDOFF.md, Gemfile, Gemfile.lock, vendor]
